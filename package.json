@@ -1,0 +1,24 @@
+{
+  "name": "college",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Exercise_05.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/praveena-pawar/backend-development-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/praveena-pawar/backend-development-lab/issues"
+  },
+  "homepage": "https://github.com/praveena-pawar/backend-development-lab#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
