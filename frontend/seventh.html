@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+
+<h2>My Task List</h2>
+
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+
+    let input = document.querySelector("#task");
+    let value = input.value;
+
+    if (value == "") {
+        alert("Enter a task");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerHTML = value;
+
+    let edit = document.createElement("button");
+    edit.innerHTML = "Edit";
+
+    edit.onclick = function() {
+        let newTask = prompt("Edit task", value);
+        if (newTask != null && newTask.trim() != "") {
+            li.firstChild.textContent = newTask;
+            value = newTask;
+        }
+    };
+
+    let del = document.createElement("button");
+    del.innerHTML = "Delete";
+
+    del.onclick = function() {
+        li.remove();
+    };
+
+    li.appendChild(edit);
+    li.appendChild(del);
+
+    document.querySelector("#taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

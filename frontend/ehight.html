@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fetch API Data</title>
+</head>
+<body>
+
+<h2>User Details</h2>
+
+<p id="loading">Loading...</p>
+<p id="error"></p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="users"></tbody>
+</table>
+
+<script>
+async function fetchUsers() {
+
+    let loading = document.querySelector("#loading");
+    let error = document.querySelector("#error");
+    let users = document.querySelector("#users");
+
+    try {
+        loading.innerHTML = "Loading...";
+        
+        let response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+        if (!response.ok)
+            throw new Error("API failed");
+
+        let data = await response.json();
+
+        data.forEach(user => {
+            users.innerHTML += `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                </tr>`;
+        });
+
+    } catch (err) {
+        error.innerHTML = "Unable to fetch data";
+    } finally {
+        loading.innerHTML = "";
+    }
+}
+
+fetchUsers();
+</script>
+
+</body>
+</html>

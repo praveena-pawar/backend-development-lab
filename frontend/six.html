@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<input type="number" id="n1" placeholder="First Number">
+<br><br>
+
+<input type="number" id="n2" placeholder="Second Number">
+<br><br>
+
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('*')">*</button>
+<button onclick="calculate('/')">/</button>
+<button onclick="clearAll()">Clear</button>
+
+<h3 id="result">Result:</h3>
+
+<script>
+function calculate(op) {
+
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+    let result;
+
+    if (op == '+')
+        result = a + b;
+    else if (op == '-')
+        result = a - b;
+    else if (op == '*')
+        result = a * b;
+    else if (op == '/') {
+        if (b == 0) {
+            result = "Cannot divide by zero";
+        } else {
+            result = a / b;
+        }
+    }
+
+    document.getElementById("result").innerHTML = "Result: " + result;
+}
+
+function clearAll() {
+    document.getElementById("n1").value = "";
+    document.getElementById("n2").value = "";
+    document.getElementById("result").innerHTML = "Result:";
+}
+
+// Keyboard support
+document.addEventListener("keydown", function(e) {
+    if (e.key == "Escape")
+        clearAll();
+});
+</script>
+
+</body>
+</html>

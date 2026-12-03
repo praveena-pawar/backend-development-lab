@@ -1,0 +1,53 @@
+
+/* Mobile First */
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+header, footer {
+    background: navy;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+}
+
+.product {
+    padding: 20px;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    max-width: 300px;
+}
+
+button {
+    background: green;
+    color: white;
+    padding: 10px;
+    border: none;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .product {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .product {
+        max-width: 1000px;
+        margin: auto;
+        font-size: 20px;
+    }
+}

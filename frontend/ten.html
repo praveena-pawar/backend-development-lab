@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>React Dashboard</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Navbar() {
+    return <h2>Admin Dashboard</h2>;
+}
+
+function Sidebar() {
+    return (
+        <aside>
+            <p>Home</p>
+            <p>Users</p>
+            <p>Settings</p>
+        </aside>
+    );
+}
+
+function Card(props) {
+    return (
+        <div>
+            <h3>{props.title}</h3>
+            <p>{props.value}</p>
+        </div>
+    );
+}
+
+function App() {
+    const [users, setUsers] = React.useState(100);
+
+    return (
+        <div>
+            <Navbar />
+            <Sidebar />
+
+            <main>
+                <Card title="Users" value={users} />
+                <Card title="Orders" value={50} />
+                <Card title="Revenue" value="₹20,000" />
+
+                <button onClick={() => setUsers(users + 1)}>
+                    Add User
+                </button>
+            </main>
+        </div>
+    );
+}
+
+ReactDOM.createRoot(document.getElementById("root"))
+    .render(<App />);
+
+</script>
+</body>
+</html>

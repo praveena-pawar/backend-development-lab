@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox and Grid Layout Demo</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>My Website</h1>
+        <nav aria-label="Main Navigation">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Sidebar</h2>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2>Welcome</h2>
+            <p>
+                This layout uses CSS Grid for the overall page structure
+                and Flexbox for navigation and cards.
+            </p>
+
+            <section class="cards" aria-label="Services">
+                <div class="card">
+                    <h3>Card 1</h3>
+                    <p>HTML and CSS</p>
+                </div>
+
+                <div class="card">
+                    <h3>Card 2</h3>
+                    <p>Flexbox</p>
+                </div>
+
+                <div class="card">
+                    <h3>Card 3</h3>
+                    <p>CSS Grid</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Flexbox &amp; Grid Demo</p>
+    </footer>
+
+</body>
+</html>
